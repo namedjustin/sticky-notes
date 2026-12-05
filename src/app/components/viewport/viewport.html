@@ -1,0 +1,22 @@
+<div #viewport
+    class="viewport"
+    (pointerdown)="onPanWorkspaceStart($event)"
+    (pointermove)="doPanWorkspace($event)"
+    (pointerup)="onPanWorkspaceStop()"
+    (pointercancel)="onPanWorkspaceStop()"
+    (lostpointercapture)="onPanWorkspaceStop()"
+    (wheel)="onZoom($event)"
+>
+    <div #workspace
+        class="workspace"
+        [style.left.px]="workspaceOffset().x"
+        [style.top.px]="workspaceOffset().y"
+        [style.transform]="'scale(' + zoom() + ')'"
+    >
+        @for (note of workspaceService.notes(); track note.id) {
+            <app-sticky-note
+                [note]="note"
+            ></app-sticky-note>
+        }
+    </div>
+</div>

@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  flex: 0 0 56px;
+}
+
+.toolbar {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  user-select: none;
+}

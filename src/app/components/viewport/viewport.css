@@ -1,0 +1,21 @@
+:host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.viewport {
+  display: block;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.workspace {
+  display: block;
+  position: absolute;
+  background-color: rgb(209, 209, 209);
+  width: 2000px;
+  height: 2000px;
+  transform-origin: 0 0;
+}

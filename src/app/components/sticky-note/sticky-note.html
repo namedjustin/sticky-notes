@@ -1,0 +1,34 @@
+<div 
+    class="sticky-note"
+    [class.active]="isDragging()"
+    (pointerdown)="$event.stopPropagation()"
+    [style.left.px]="position().x"
+    [style.top.px]="position().y"
+    [style.width.px]="dimensions().width"
+    [style.height.px]="dimensions().height"
+    (mousedown)="$event.stopPropagation()"
+>
+    @for (resizeDirection of resizeDirections; track resizeDirection) {
+    <div
+        [class]="'resize-' + resizeDirection"
+        (pointerdown)="onResizeStart($event)"
+        (pointermove)="doResize($event, resizeDirection)"
+        (pointerup)="onResizeStop()"
+        (pointercancel)="onResizeStop()"
+        (lostpointercapture)="onResizeStop()"
+    ></div>
+    }
+    <div
+        class="content"
+        (pointerdown)="onDragStart($event)"
+        (pointermove)="doDrag($event)"
+        (pointerup)="onDragStop()"
+        (pointercancel)="onDragStop()"
+        (lostpointercapture)="onDragStop()"
+        [attr.contenteditable]="isEditing()"
+        (dblclick)="onEditStart($event)"
+        (blur)="onEditEnd($event)"
+    >
+        {{ note().content }}
+    </div>
+</div>
