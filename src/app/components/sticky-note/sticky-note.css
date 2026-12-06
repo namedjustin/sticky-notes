@@ -30,8 +30,29 @@
 
   [class^="resize-"] {
     &:hover {
-      background-color: var(--sticky-note-hover-color);
+      background: radial-gradient(
+        ellipse var(--ellipse-radii) at var(--resize-gradient-position),
+        var(--sticky-note-hover-color),
+        transparent
+      );
     }
+  }
+
+  .resize-top-left,
+  .resize-top-right,
+  .resize-bottom-left,
+  .resize-bottom-right {
+    --ellipse-radii: 100% 100%;
+  }
+
+  .resize-top,
+  .resize-bottom {
+    --ellipse-radii: 50% 100%;
+  }
+
+  .resize-left,
+  .resize-right {
+    --ellipse-radii: 100% 50%;
   }
 
   .resize-top-left,
@@ -53,20 +74,44 @@
   .resize-right {
     cursor: ew-resize;
   }
+  
+  .resize-top-left {
+    grid-area: 1 / 1;
+    --resize-gradient-position: top left;
+  }
 
-  .resize-top-left { grid-area: 1 / 1; }
+  .resize-top {
+    grid-area: 1 / 2;
+    --resize-gradient-position: top;
+  }
 
-  .resize-top { grid-area: 1 / 2; }
+  .resize-top-right {
+    grid-area: 1 / 3;
+    --resize-gradient-position: top right;
+  }
 
-  .resize-top-right { grid-area: 1 / 3; }
+  .resize-left {
+    grid-area: 2 / 1;
+    --resize-gradient-position: left;
+  }
 
-  .resize-left { grid-area: 2 / 1; }
+  .resize-right {
+    grid-area: 2 / 3;
+    --resize-gradient-position: right;
+  }
 
-  .resize-right { grid-area: 2 / 3; }
+  .resize-bottom-left {
+    grid-area: 3 / 1;
+    --resize-gradient-position: bottom left;
+  }
 
-  .resize-bottom-left { grid-area: 3 / 1; }
+  .resize-bottom {
+    grid-area: 3 / 2;
+    --resize-gradient-position: bottom;
+  }
 
-  .resize-bottom { grid-area: 3 / 2; }
-
-  .resize-bottom-right { grid-area: 3 / 3; }
+  .resize-bottom-right {
+    grid-area: 3 / 3;
+    --resize-gradient-position: bottom right;
+  }
 }
