@@ -16,7 +16,7 @@ export interface StickyNoteData {
     readonly dimensions: Readonly<Dimensions>;
 }
 
-export function createStickyNote(
+export function createStickyNoteData(
     position: Position,
     overrides?: Partial<Omit<StickyNoteData, 'id' | 'position'>>
 ): StickyNoteData {
@@ -29,10 +29,10 @@ export function createStickyNote(
     };
 }
 
-export function updateStickyNote(
+export function updateStickyNoteData(
     note: StickyNoteData,
     updates: Partial<Omit<StickyNoteData, 'id'>>
-): StickyNoteData {
+): StickyNoteData { 
     return {
         ...note,
         ...updates,

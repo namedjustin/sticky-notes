@@ -2,8 +2,8 @@
   --sticky-note-color: rgb(231, 220, 122);
   --sticky-note-hover-color: rgb(187, 178, 97);
   display: grid;
-  grid-template-rows: 8px 1fr 8px;
-  grid-template-columns: 8px 1fr 8px;
+  grid-template-rows: 16px 1fr 16px;
+  grid-template-columns: 16px 1fr 16px;
   position: absolute;
   width: 200px;
   height: 200px;
@@ -47,12 +47,12 @@
 
   .resize-top,
   .resize-bottom {
-    --ellipse-radii: 50% 100%;
+    --ellipse-radii: 50% 50%;
   }
 
   .resize-left,
   .resize-right {
-    --ellipse-radii: 100% 50%;
+    --ellipse-radii: 50% 50%;
   }
 
   .resize-top-left,

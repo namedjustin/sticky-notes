@@ -14,7 +14,7 @@
 .workspace {
   display: block;
   position: absolute;
-  background-color: rgb(209, 209, 209);
+  background-color: #d1d1d1;
   width: 2000px;
   height: 2000px;
   transform-origin: 0 0;

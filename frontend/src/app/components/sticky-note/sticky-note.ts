@@ -8,7 +8,7 @@ import {
   OnInit,
 } from '@angular/core';
 
-import { StickyNoteData, NOTE_BOUNDS, updateStickyNote } from '../../models/sticky-note-data';
+import { StickyNoteData, NOTE_BOUNDS, updateStickyNoteData } from '../../models/sticky-note-data';
 import { Viewport } from '../viewport/viewport';
 import { WorkspaceService } from '../../services/workspace-service';
 import { Position, Dimensions } from '../../types/geometry';
@@ -117,7 +117,7 @@ export class StickyNote implements OnInit {
       return;
     }
 
-    const updatedNote = updateStickyNote(
+    const updatedNote = updateStickyNoteData(
       this.note(),
       {
         position: this.position(),
@@ -134,7 +134,7 @@ export class StickyNote implements OnInit {
     }
 
     this.isDragging.set(false);
-    const updatedNote = updateStickyNote(
+    const updatedNote = updateStickyNoteData(
       this.note(),
       {
         position: this.position(),
