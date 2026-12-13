@@ -1,0 +1,11 @@
+{
+  "name": "namedjustin/sticky-notes-backend",
+  "require": {
+    "php": ">=8.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

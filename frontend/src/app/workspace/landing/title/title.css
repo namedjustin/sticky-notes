@@ -1,0 +1,8 @@
+:host{
+  display: block;
+  p {
+    margin: 0;
+    font-size: 32px;
+    text-align: center;
+  }
+}

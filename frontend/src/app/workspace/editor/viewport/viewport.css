@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.workspace {
+  display: block;
+  position: absolute;
+  background-color: #d1d1d1;
+  width: 2000px;
+  height: 2000px;
+  transform-origin: 0 0;
+}

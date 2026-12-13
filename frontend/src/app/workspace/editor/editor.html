@@ -1,0 +1,11 @@
+<app-viewport></app-viewport>
+<div class="toolbar">
+  @if (workspaceService.saveError(); as error) {
+    <span class="save-status" role="alert">Save failed: {{ error }}</span>
+  } @else if (workspaceService.isSaving()) {
+    <span class="save-status" role="status">Saving...</span>
+  } @else {
+    <span class="save-status" role="status">All changes saved</span>
+  }
+  <button class="add-note-button" (click)="onAddNote()">Add Note</button>
+</div>

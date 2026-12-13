@@ -1,0 +1,32 @@
+@for (resizeDirection of resizeDirections; track resizeDirection) {
+<div
+  [class]="'resize-' + resizeDirection"
+  (pointerdown)="onResizeStart($event)"
+  (pointermove)="doResize($event, resizeDirection)"
+  (pointerup)="onResizeStop()"
+  (pointercancel)="onResizeStop()"
+  (lostpointercapture)="onResizeStop()"
+></div>
+}
+<div
+  class="content"
+  (pointerdown)="onDragStart($event)"
+  (pointermove)="doDrag($event)"
+  (pointerup)="onDragStop()"
+  (pointercancel)="onDragStop()"
+  (lostpointercapture)="onDragStop()"
+  [attr.contenteditable]="isEditing()"
+  (dblclick)="onEditStart($event)"
+  (blur)="onEditEnd($event)"
+  #content
+  (input)="onContentInput($event)"
+>
+</div>
+<button
+  class="delete-note-button"
+  type="button"
+  (pointerdown)="$event.stopPropagation()"
+  (click)="onDelete()"
+>
+  &times;
+</button>

@@ -1,13 +1,14 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
-/dist
+**/dist/
 /tmp
 /out-tsc
 /bazel-out
+/frontend/sticky-notes
 
 # Node
-/node_modules
+**/node_modules/
 npm-debug.log
 yarn-error.log
 
@@ -21,16 +22,14 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
+**/.vscode/*
+!**/.vscode/extensions.json
+!**/.vscode/launch.json
+!**/.vscode/tasks.json
 .history/*
 
 # Miscellaneous
-/.angular/cache
+/frontend/.angular/cache
 .sass-cache/
 /connect.lock
 /coverage
@@ -43,6 +42,9 @@ __screenshots__/
 .env
 .env.*
 !.env.example
+
+# Composer dependencies
+**/vendor/
 
 # System files
 .DS_Store
