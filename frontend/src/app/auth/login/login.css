@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.login-page {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  place-items: center;
+  background-color: var(--root-background-color);
+}
+
+.login-card {
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  padding: 32px;
+  background: #fff;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  text-align: center;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  /* border: 1px solid #777; */
+  font: inherit;
+}
+
+.error-message {
+  color: red;
+}
+
+button {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

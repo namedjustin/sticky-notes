@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 32px;
+  flex-direction: column;
+  gap: 16px;
+  height: 100vh;
+  height: 100dvh;
+  align-items: center;
+  justify-content: stretch;
+  background-color: var(--root-background-color);
+}

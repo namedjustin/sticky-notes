@@ -1,0 +1,50 @@
+<div class="selections-container">
+  <p class="loading-status" role="status">
+    @if (workspaceService.isLoading()) {
+      Loading...
+    }
+  </p>
+  @if (workspaceService.loadError(); as error) {
+    <p role="alert">Could not load workspaces: {{ error }}</p>
+  }
+  @if (workspaceService.saveError(); as error) {
+    <p role="alert">Could not save changes: {{ error }}</p>
+  }
+  <button
+    (click)="onNewWorkspace()"
+    [disabled]="workspaceService.isLoading()"
+  >New Workspace</button>
+  <div class="workspace-list">
+    @if (showNewWorkspaceForm()) {
+      <form class="workspace-form" (ngSubmit)="onCreateWorkspace()">
+        <label for="workspace-name">Workspace name</label>
+        <input
+          id="workspace-name"
+          name="workspaceName"
+          type="text"
+          [(ngModel)]="workspaceName"
+          required
+          pattern=".*\S.*"
+        >
+        <div class="workspace-form-actions">
+          <button type="submit" [disabled]="workspaceService.isLoading()">Create Workspace</button>
+          <button type="button" (click)="onCancelNewWorkspace()">Cancel</button>
+        </div>
+      </form>
+    }
+    @for (identifier of workspaceService.workspaceLocalIdentifiers(); track identifier.id;) {
+      <div class="list-item">
+        <button
+          (click)="onWorkspaceSelected(identifier.id)"
+          class="selection"
+          [disabled]="workspaceService.isLoading()"
+        >{{ identifier.name }}</button>
+        <button
+          (click)="onWorkspaceDeleted(identifier.id)"
+          class="delete-button"
+          [disabled]="workspaceService.isLoading()"
+        >Delete</button>
+      </div>
+    }
+  </div>
+</div>

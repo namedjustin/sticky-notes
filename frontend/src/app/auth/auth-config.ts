@@ -1,0 +1,1 @@
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGtVw50s8n6j1Da7';

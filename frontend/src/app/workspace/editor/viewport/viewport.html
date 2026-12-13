@@ -1,0 +1,12 @@
+<div #workspace
+  class="workspace"
+  [style.left.px]="workspaceOffset().x"
+  [style.top.px]="workspaceOffset().y"
+  [style.transform]="'scale(' + zoom() + ')'"
+>
+  @for (note of workspaceService.activeWorkspace()?.notes ?? []; track note.localId) {
+    <app-sticky-note
+        [note]="note"
+    ></app-sticky-note>
+  }
+</div>
