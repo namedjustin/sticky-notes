@@ -12,8 +12,7 @@ An interactive, canvas-based sticky-note workspace.
 - Continue as a local user without signing in.
 - Create, view, open, and delete workspaces.
 - Signed-in workspaces are stored by the backend and associated with the account.
-- Local workspaces are stored in the browser's `localStorage`. They persist in that browser for this site, but are not synced to the account or other devices.
-- Logging out returns to the login page; it does not delete local workspaces.
+- Local workspaces are stored in the browser's `localStorage`.
 
 ### Sticky notes and canvas
 
