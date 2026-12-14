@@ -22,8 +22,10 @@
 }
 
 .loading-status {
-  min-height: 1.5em;
-  margin: 0.5em 0;
+  flex: 0 0 1.5em;
+  height: 1.5em;
+  margin: 0;
+  line-height: 1.5em;
 }
 
 .workspace-list {

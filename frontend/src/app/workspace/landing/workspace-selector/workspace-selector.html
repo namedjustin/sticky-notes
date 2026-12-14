@@ -1,7 +1,7 @@
 <div class="selections-container">
-  @if (workspaceService.isLoading()) {
-    <p class="loading-status" role="status">Loading...</p>
-  }
+  <p class="loading-status" role="status">
+    {{ workspaceService.isLoading() ? 'Loading...' : '' }}
+  </p>
   @if (workspaceService.loadError(); as error) {
     <p role="alert">Could not load workspaces: {{ error }}</p>
   }
