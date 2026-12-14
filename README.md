@@ -8,19 +8,22 @@ An interactive, canvas-based sticky-note workspace.
 
 ### Accounts and workspaces
 
-- Sign in with an existing account. There is currently no self-service account registration.
+- Sign in with an existing account; public account registration is not available.
+- Continue as a local user without signing in.
 - Create, view, open, and delete workspaces.
-- Workspaces and their notes are stored by the backend and associated with the signed-in account.
+- Signed-in workspaces are stored by the backend and associated with the account.
+- Local workspaces are stored in the browser's `localStorage`. They persist in that browser for this site, but are not synced to the account or other devices.
+- Logging out returns to the login page; it does not delete local workspaces.
 
 ### Sticky notes and canvas
 
-- Pan the canvas by dragging and zoom in or out with the mouse wheel.
+- Pan the canvas by dragging it, and zoom with the mouse wheel.
 - Add a note at the center of the current view.
-- Move notes by dragging them and bring them to the front through interaction.
+- Move notes by dragging them; interacting with a note brings it to the front.
 - Resize notes from their edges or corners.
-- Double-click a note to edit its text; click away to finish editing.
+- Double-click a note to edit its text, then click elsewhere to finish editing.
 - Delete notes individually.
-- Note text, position, and size are saved automatically. The editor shows save progress and reports save errors.
+- Note text, position, and size are saved automatically. The editor shows save progress and reports errors.
 
 ## Built with
 

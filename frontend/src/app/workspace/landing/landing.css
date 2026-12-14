@@ -11,3 +11,14 @@
   justify-content: stretch;
   background-color: var(--root-background-color);
 }
+
+.mode-actions {
+  display: flex;
+  width: min(16rem, 100%);
+  justify-content: center;
+}
+
+app-workspace-selector {
+  flex: 0 1 auto;
+  min-height: 0;
+}

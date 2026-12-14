@@ -55,6 +55,17 @@ export class AuthService {
     this.csrfToken = response['csrfToken'];
   }
 
+  async logout(): Promise<void> {
+    await this.request('/api/auth/logout', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': await this.getCsrfToken(),
+      },
+    });
+    this.csrfToken = null;
+  }
+
   private async request(
     url: string,
     options: RequestInit,

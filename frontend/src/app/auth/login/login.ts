@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TURNSTILE_SITE_KEY } from '../auth-config';
 import { AuthService } from '../auth-service';
+import { WorkspaceMode } from '../../workspace/workspace-mode';
 
 interface TurnstileOptions {
   sitekey: string;
@@ -66,6 +67,7 @@ function getErrorMessage(error: unknown): string {
 })
 export class Login implements OnDestroy, OnInit {
   private readonly authService = inject(AuthService);
+  private readonly workspaceMode = inject(WorkspaceMode);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -131,10 +133,16 @@ export class Login implements OnDestroy, OnInit {
     void this.initializeTurnstile();
   }
 
+  protected async onContinueLocally(): Promise<void> {
+    this.workspaceMode.setMode('local');
+    await this.router.navigateByUrl('/local');
+  }
+
   private async checkCurrentSession(): Promise<void> {
     try {
       const session = await this.authService.getSession();
       if (session.authenticated) {
+        this.workspaceMode.setMode('api');
         await this.router.navigateByUrl(this.returnUrl);
       }
     } catch (error) {
@@ -180,6 +188,7 @@ export class Login implements OnDestroy, OnInit {
     try {
       await this.authService.login(this.username, this.password, token);
       loginSucceeded = true;
+      this.workspaceMode.setMode('api');
       this.password = '';
       await this.router.navigateByUrl(this.returnUrl);
     } catch (error) {

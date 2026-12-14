@@ -1,34 +1,21 @@
 import { Injectable, inject } from '@angular/core';
 import { AuthService } from '../auth/auth-service';
+import type {
+  PersistedStickyNote,
+  PersistedStickyNoteData,
+  PersistedWorkspace,
+  WorkspacePersistence,
+} from './workspace-persistence';
+import { JsonParser } from './json-parser';
 
-export interface ApiWorkspace {
-  id: string;
-  name: string;
-}
-
-export interface ApiStickyNote {
-  id: string;
-  content: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-export type ApiStickyNoteData = Omit<ApiStickyNote, 'id'>;
+export type ApiWorkspace = PersistedWorkspace;
+export type ApiStickyNote = PersistedStickyNote;
+export type ApiStickyNoteData = PersistedStickyNoteData;
 
 export class WorkspaceApiError extends Error {}
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value);
-}
-
 @Injectable({ providedIn: 'root' })
-export class WorkspaceApi {
+export class WorkspaceApi implements WorkspacePersistence {
   private readonly authService = inject(AuthService);
 
   async listWorkspaces(): Promise<ApiWorkspace[]> {
@@ -41,7 +28,7 @@ export class WorkspaceApi {
 
     return workspaces.map((workspace): ApiWorkspace => {
       if (
-        !isRecord(workspace) ||
+        !JsonParser.isRecord(workspace) ||
         typeof workspace['id'] !== 'string' ||
         typeof workspace['name'] !== 'string'
       ) {
@@ -64,13 +51,13 @@ export class WorkspaceApi {
 
     return notes.map((note): ApiStickyNote => {
       if (
-        !isRecord(note) ||
+        !JsonParser.isRecord(note) ||
         typeof note['id'] !== 'string' ||
         typeof note['content'] !== 'string' ||
-        !isInteger(note['x']) ||
-        !isInteger(note['y']) ||
-        !isInteger(note['width']) ||
-        !isInteger(note['height'])
+        !JsonParser.isInteger(note['x']) ||
+        !JsonParser.isInteger(note['y']) ||
+        !JsonParser.isInteger(note['width']) ||
+        !JsonParser.isInteger(note['height'])
       ) {
         throw new WorkspaceApiError('The workspace service returned invalid note data.');
       }
@@ -179,7 +166,7 @@ export class WorkspaceApi {
       throw error;
     }
 
-    if (!isRecord(body)) {
+    if (!JsonParser.isRecord(body)) {
       throw new WorkspaceApiError('The workspace service returned an invalid response.');
     }
 

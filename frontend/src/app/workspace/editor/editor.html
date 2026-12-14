@@ -1,5 +1,6 @@
 <app-viewport></app-viewport>
 <div class="toolbar">
+  <button class="back-button" type="button" (click)="onBack()">Back</button>
   @if (workspaceService.saveError(); as error) {
     <span class="save-status" role="alert">Save failed: {{ error }}</span>
   } @else if (workspaceService.isSaving()) {
