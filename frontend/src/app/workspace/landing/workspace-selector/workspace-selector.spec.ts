@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
 import { WorkspaceSelector } from './workspace-selector';
 import { WORKSPACE_PERSISTENCE } from '../../workspace-persistence';
+import { WorkspaceService } from '../../workspace-service';
 
 describe('WorkspaceSelector', () => {
   let component: WorkspaceSelector;
@@ -50,5 +51,21 @@ describe('WorkspaceSelector', () => {
       '#workspace-name',
     ) as HTMLInputElement;
     expect(document.activeElement).toBe(workspaceNameInput);
+  });
+
+  it('keeps the loading status element while toggling its message', () => {
+    const workspaceService = TestBed.inject(WorkspaceService);
+    workspaceService.isLoading.set(false);
+    fixture.detectChanges();
+
+    const status = fixture.nativeElement.querySelector(
+      '.loading-status',
+    ) as HTMLParagraphElement;
+    expect(status.textContent?.trim()).toBe('');
+
+    workspaceService.isLoading.set(true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.loading-status')).toBe(status);
+    expect(status.textContent?.trim()).toBe('Loading...');
   });
 });
