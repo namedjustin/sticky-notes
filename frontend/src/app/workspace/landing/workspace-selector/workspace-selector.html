@@ -1,9 +1,7 @@
 <div class="selections-container">
-  <p class="loading-status" role="status">
-    @if (workspaceService.isLoading()) {
-      Loading...
-    }
-  </p>
+  @if (workspaceService.isLoading()) {
+    <p class="loading-status" role="status">Loading...</p>
+  }
   @if (workspaceService.loadError(); as error) {
     <p role="alert">Could not load workspaces: {{ error }}</p>
   }
@@ -19,6 +17,7 @@
       <form class="workspace-form" (ngSubmit)="onCreateWorkspace()">
         <label for="workspace-name">Workspace name</label>
         <input
+          #workspaceNameInput
           id="workspace-name"
           name="workspaceName"
           type="text"

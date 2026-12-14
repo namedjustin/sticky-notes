@@ -1,2 +1,8 @@
 <app-title></app-title>
 <app-workspace-selector></app-workspace-selector>
+@if (exitError(); as error) {
+  <p role="alert">{{ error }}</p>
+}
+<div class="mode-actions">
+  <button type="button" (click)="onExitMode()">Log out</button>
+</div>

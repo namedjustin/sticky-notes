@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WorkspaceApi } from './workspace-api';
 import { WorkspaceService } from './workspace-service';
+import { WORKSPACE_PERSISTENCE } from './workspace-persistence';
 
 describe('WorkspaceService', () => {
   let service: WorkspaceService;
@@ -29,7 +30,7 @@ describe('WorkspaceService', () => {
     };
 
     TestBed.configureTestingModule({
-      providers: [{ provide: WorkspaceApi, useValue: workspaceApi }],
+      providers: [{ provide: WORKSPACE_PERSISTENCE, useValue: workspaceApi }],
     });
     service = TestBed.inject(WorkspaceService);
   });

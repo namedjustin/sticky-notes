@@ -54,3 +54,8 @@ button {
     opacity: 0.6;
   }
 }
+
+.local-button {
+  margin-top: 4px;
+  background: transparent;
+}

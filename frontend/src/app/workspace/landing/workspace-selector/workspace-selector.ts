@@ -1,8 +1,18 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { WorkspaceService } from '../../workspace-service';
 import type { WorkspaceLocalIdentifiers } from '../../workspace-data';
 import { Router } from '@angular/router';
+import { WorkspaceMode } from '../../workspace-mode';
 
 @Component({
   imports: [FormsModule],
@@ -13,6 +23,10 @@ import { Router } from '@angular/router';
 export class WorkspaceSelector implements OnInit {
   private readonly workspaceService = inject(WorkspaceService);
   private readonly router = inject(Router);
+  private readonly workspaceMode = inject(WorkspaceMode);
+  private readonly injector = inject(Injector);
+  private readonly workspaceNameInput =
+    viewChild<ElementRef<HTMLInputElement>>('workspaceNameInput');
   protected readonly selectedWorkspace = signal<WorkspaceLocalIdentifiers | null>(null);
   protected readonly showNewWorkspaceForm = signal(false);
   protected workspaceName = '';
@@ -23,7 +37,7 @@ export class WorkspaceSelector implements OnInit {
 
   protected async onWorkspaceSelected($localId: string): Promise<void> {
     if (await this.workspaceService.openWorkspace($localId)) {
-      await this.router.navigateByUrl('/workspace');
+      await this.router.navigateByUrl(this.workspaceRoute());
     }
   }
 
@@ -33,6 +47,10 @@ export class WorkspaceSelector implements OnInit {
 
   protected onNewWorkspace(): void {
     this.showNewWorkspaceForm.set(true);
+    afterNextRender(
+      () => this.workspaceNameInput()?.nativeElement.focus(),
+      { injector: this.injector },
+    );
   }
 
   protected onCancelNewWorkspace(): void {
@@ -47,6 +65,12 @@ export class WorkspaceSelector implements OnInit {
     }
     this.workspaceService.createWorkspace(name);
     this.onCancelNewWorkspace();
-    this.router.navigateByUrl('/workspace');
+    void this.router.navigateByUrl(this.workspaceRoute());
+  }
+
+  private workspaceRoute(): string {
+    return this.workspaceMode.current() === 'local'
+      ? '/local/workspace'
+      : '/workspace';
   }
 }

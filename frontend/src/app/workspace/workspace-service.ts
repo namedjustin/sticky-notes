@@ -2,7 +2,7 @@ import { Service, signal, computed, inject } from '@angular/core';
 import { StickyNoteData, createStickyNoteData } from './sticky-note-data';
 import { createWorkspaceData } from './workspace-data';
 import type { WorkspaceData } from './workspace-data';
-import { WorkspaceApi } from './workspace-api';
+import { WORKSPACE_PERSISTENCE } from './workspace-persistence';
 
 const AUTOSAVE_DELAY_MS = 500;
 
@@ -12,7 +12,7 @@ function getErrorMessage(error: unknown): string {
 
 @Service()
 export class WorkspaceService {
-  private readonly workspaceApi = inject(WorkspaceApi);
+  private readonly workspaceApi = inject(WORKSPACE_PERSISTENCE);
   private readonly activeWorkspaceLocalIdState = signal<string | null>(null);
   readonly activeWorkspaceLocalId = this.activeWorkspaceLocalIdState.asReadonly();
 
